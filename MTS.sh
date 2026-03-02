@@ -1,2 +1,2 @@
 #!/bin/sh
-./jre/bin/java -jar ModTheSpire.jar
+./jre/bin/java -jar ModTheDice.jar

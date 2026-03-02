@@ -1,3 +1,3 @@
 @echo off
-java -jar "ModTheSpire.jar"
+java -jar "ModTheDice.jar"
 pause

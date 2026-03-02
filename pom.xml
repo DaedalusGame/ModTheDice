@@ -1,13 +1,13 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.evacipated.cardcrawl</groupId>
-    <artifactId>ModTheSpire</artifactId>
-    <version>3.30.3</version>
+    <groupId>com.bord.dice</groupId>
+    <artifactId>ModTheDice</artifactId>
+    <version>1.0.0</version>
     <packaging>jar</packaging>
 
-    <name>ModTheSpire</name>
-    <description>Mod loader for Slay The Spire</description>
+    <name>ModTheDice</name>
+    <description>Mod loader for Slice &amp; Dice</description>
 
     <properties>
         <maven.compiler.source>1.8</maven.compiler.source>
@@ -67,11 +67,11 @@
             <version>1.9.0</version>
         </dependency>
         <dependency>
-            <groupId>com.megacrit.cardcrawl</groupId>
-            <artifactId>slaythespire</artifactId>
+            <groupId>com.tann.dice</groupId>
+            <artifactId>sliceanddice</artifactId>
             <version>015</version>
             <scope>system</scope>
-            <systemPath>${basedir}/../lib/desktop-1.0.jar</systemPath>
+            <systemPath>${basedir}/lib/dice.jar</systemPath>
         </dependency>
 
         <dependency>
@@ -206,7 +206,7 @@
     </dependencies>
 
     <build>
-        <finalName>ModTheSpire</finalName>
+        <finalName>ModTheDice</finalName>
         <resources>
             <resource>
                 <directory>src/main/resources</directory>
@@ -220,7 +220,7 @@
                 <version>3.2.1</version>
                 <executions>
                     <execution>
-                        <id>ModTheSpire-kotlin</id>
+                        <id>ModTheDice-kotlin</id>
                         <phase>package</phase>
                         <goals>
                             <goal>shade</goal>
@@ -235,7 +235,7 @@
                             </artifactSet>
                             <filters>
                                 <filter>
-                                    <artifact>com.evacipated.cardcrawl:ModTheSpire</artifact>
+                                    <artifact>com.bord.dice:ModTheDice</artifact>
                                     <excludes>
                                         <exclude>**</exclude>
                                     </excludes>
@@ -244,7 +244,7 @@
                         </configuration>
                     </execution>
                     <execution>
-                        <id>ModTheSpire-lwjgl3</id>
+                        <id>ModTheDice-lwjgl3</id>
                         <phase>package</phase>
                         <goals>
                             <goal>shade</goal>
@@ -260,7 +260,7 @@
                             </artifactSet>
                             <filters>
                                 <filter>
-                                    <artifact>com.evacipated.cardcrawl:ModTheSpire</artifact>
+                                    <artifact>com.bord.dice:ModTheDice</artifact>
                                     <excludes>
                                         <exlude>**</exlude>
                                     </excludes>
@@ -269,7 +269,7 @@
                         </configuration>
                     </execution>
                     <execution>
-                        <id>ModTheSpire-corepatches-lwjgl2</id>
+                        <id>ModTheDice-corepatches-lwjgl2</id>
                         <phase>package</phase>
                         <goals>
                             <goal>shade</goal>
@@ -278,7 +278,7 @@
                             <outputFile>target/${project.artifactId}-corepatches.jar</outputFile>
                             <artifactSet>
                                 <includes>
-                                    <include>com.evacipated.cardcrawl:ModTheSpire:jar</include>
+                                    <include>com.bord.dice:ModTheDice:jar</include>
                                 </includes>
                             </artifactSet>
                             <transformers>
@@ -290,19 +290,19 @@
                             </transformers>
                             <filters>
                                 <filter>
-                                    <artifact>com.evacipated.cardcrawl:ModTheSpire</artifact>
+                                    <artifact>com.bord.dice:ModTheDice</artifact>
                                     <includes>
-                                        <include>com/evacipated/cardcrawl/modthespire/patches/**</include>
+                                        <include>com/bord/dice/modthedice/patches/**</include>
                                     </includes>
                                     <excludes>
-                                        <exclude>com/evacipated/cardcrawl/modthespire/patches/lwjgl3/**</exclude>
+                                        <exclude>com/bord/dice/modthedice/patches/lwjgl3/**</exclude>
                                     </excludes>
                                 </filter>
                             </filters>
                         </configuration>
                     </execution>
                     <execution>
-                        <id>ModTheSpire-corepatches-lwjgl3</id>
+                        <id>ModTheDice-corepatches-lwjgl3</id>
                         <phase>package</phase>
                         <goals>
                             <goal>shade</goal>
@@ -311,7 +311,7 @@
                             <outputFile>target/${project.artifactId}-corepatches-lwjgl3.jar</outputFile>
                             <artifactSet>
                                 <includes>
-                                    <include>com.evacipated.cardcrawl:ModTheSpire:jar</include>
+                                    <include>com.bord.dice:ModTheDice:jar</include>
                                 </includes>
                             </artifactSet>
                             <transformers>
@@ -323,19 +323,19 @@
                             </transformers>
                             <filters>
                                 <filter>
-                                    <artifact>com.evacipated.cardcrawl:ModTheSpire</artifact>
+                                    <artifact>com.bord.dice:ModTheDice</artifact>
                                     <includes>
-                                        <include>com/evacipated/cardcrawl/modthespire/patches/**</include>
+                                        <include>com/bord/dice/modthedice/patches/**</include>
                                     </includes>
                                     <excludes>
-                                        <exclude>com/evacipated/cardcrawl/modthespire/patches/lwjgl2/**</exclude>
+                                        <exclude>com/bord/dice/modthedice/patches/lwjgl2/**</exclude>
                                     </excludes>
                                 </filter>
                             </filters>
                         </configuration>
                     </execution>
                     <execution>
-                        <id>ModTheSpire</id>
+                        <id>ModTheDice</id>
                         <phase>package</phase>
                         <goals>
                             <goal>shade</goal>
@@ -351,7 +351,7 @@
                             <transformers>
                                 <transformer
                                         implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>com.evacipated.cardcrawl.modthespire.Loader</mainClass>
+                                    <mainClass>com.bord.dice.modthedice.Loader</mainClass>
                                 </transformer>
                                 <transformer
                                     implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
@@ -376,9 +376,9 @@
                             </transformers>
                             <filters>
                                 <filter>
-                                    <artifact>com.evacipated.cardcrawl:ModTheSpire</artifact>
+                                    <artifact>com.bord.dice:ModTheDice</artifact>
                                     <excludes>
-                                        <exclude>com/evacipated/cardcrawl/modthespire/patches/**</exclude>
+                                        <exclude>com/bord/dice/modthedice/patches/**</exclude>
                                     </excludes>
                                 </filter>
                                 <filter>
@@ -431,8 +431,8 @@
                         <phase>package</phase>
                         <configuration>
                             <target>
-                                <copy file="target/ModTheSpire.jar" tofile="../lib/ModTheSpire.jar"/>
-                                <copy file="target/ModTheSpire.jar" tofile="../_ModTheSpire/ModTheSpire.jar"/>
+                                <copy file="target/ModTheDice.jar" tofile="../lib/ModTheDice.jar"/>
+                                <copy file="target/ModTheDice.jar" tofile="../_ModTheDice/ModTheDice.jar"/>
                             </target>
                         </configuration>
                         <goals>

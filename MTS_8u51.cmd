@@ -1,1 +1,1 @@
-start .\jre1.8.0_51\bin\javaw.exe -jar .\ModTheSpire.jar
+start .\jre1.8.0_51\bin\javaw.exe -jar .\ModTheDice.jar
