@@ -3,7 +3,7 @@
 
     <groupId>com.bord.dice</groupId>
     <artifactId>ModTheDice</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.2</version>
     <packaging>jar</packaging>
 
     <name>ModTheDice</name>
@@ -433,6 +433,7 @@
                             <target>
                                 <copy file="target/ModTheDice.jar" tofile="../lib/ModTheDice.jar"/>
                                 <copy file="target/ModTheDice.jar" tofile="../_ModTheDice/ModTheDice.jar"/>
+                                <copy file="target/ModTheDice.jar" tofile="testbed/ModTheDice.jar"/>
                             </target>
                         </configuration>
                         <goals>

@@ -30,34 +30,40 @@ public class Patcher {
 
     public static void initializeMods(ClassLoader loader, ModInfo... modInfos) throws ClassNotFoundException, InvocationTargetException, IllegalAccessException
     {
-        for (ModInfo info : modInfos) {
-            if (annotationDBMap.containsKey(info.jarURL)) {
-                Set<String> initializers = annotationDBMap.get(info.jarURL).getAnnotationIndex().get(SpireInitializer.class.getName());
-                if (initializers != null) {
-                    System.out.println(" - " + info.Name);
-                    for (String initializer : initializers) {
-                        System.out.println("   - " + initializer);
-                        try {
-                            long startTime = System.nanoTime();
-                            Method init = null;
-                            if (info.ID.startsWith("__sideload_")) {
-                                init = loader.loadClass(initializer).getDeclaredMethod("sideload");
+        try {
+            for (ModInfo info : modInfos) {
+                Loader.setCurrentMod(info);
+
+                if (annotationDBMap.containsKey(info.jarURL)) {
+                    Set<String> initializers = annotationDBMap.get(info.jarURL).getAnnotationIndex().get(SpireInitializer.class.getName());
+                    if (initializers != null) {
+                        System.out.println(" - " + info.Name);
+                        for (String initializer : initializers) {
+                            System.out.println("   - " + initializer);
+                            try {
+                                long startTime = System.nanoTime();
+                                Method init = null;
+                                if (info.ID.startsWith("__sideload_")) {
+                                    init = loader.loadClass(initializer).getDeclaredMethod("sideload");
+                                }
+                                if (init == null) {
+                                    init = loader.loadClass(initializer).getDeclaredMethod("initialize");
+                                }
+                                init.invoke(null);
+                                long endTime = System.nanoTime();
+                                long duration = endTime - startTime;
+                                System.out.println("   - " + (duration / 1000000) + "ms");
+                            } catch (NoSuchMethodException e) {
+                                System.out.println("WARNING: Unable to find method initialize() on class marked @SpireInitializer: " + initializer);
                             }
-                            if (init == null) {
-                                init = loader.loadClass(initializer).getDeclaredMethod("initialize");
-                            }
-                            init.invoke(null);
-                            long endTime = System.nanoTime();
-                            long duration = endTime - startTime;
-                            System.out.println("   - " + (duration / 1000000) + "ms");
-                        } catch (NoSuchMethodException e) {
-                            System.out.println("WARNING: Unable to find method initialize() on class marked @SpireInitializer: " + initializer);
                         }
                     }
+                } else {
+                    System.err.println(info.jarURL + " Not in DB map. Something is very wrong");
                 }
-            } else {
-                System.err.println(info.jarURL + " Not in DB map. Something is very wrong");
             }
+        } finally {
+            Loader.setCurrentMod(null);
         }
     }
 

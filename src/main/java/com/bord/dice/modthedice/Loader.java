@@ -65,6 +65,16 @@ public class Loader
 
     private static final List<URL> extraJars = new ArrayList<>();
 
+    private static ModInfo currentMod;
+
+    public static ModInfo getCurrentMod() {
+        return currentMod;
+    }
+
+    public static void setCurrentMod(ModInfo modInfo) {
+        currentMod = modInfo;
+    }
+
     public static boolean isModLoaded(String modID)
     {
         for (int i=0; i<MODINFOS.length; ++i) {
@@ -107,7 +117,7 @@ public class Loader
 
         // Restart MTS if jre1.8.0_51 is detected
         // For those people with old laptops and OpenGL problems
-        if (!argList.contains("--jre51") && new File(JRE_51_DIR).exists()) {
+        /*if (!argList.contains("--jre51") && new File(JRE_51_DIR).exists()) {
             System.out.println("JRE 51 exists, restarting using it...");
             try {
                 String path = Loader.class.getProtectionDomain().getCodeSource().getLocation().getPath();
@@ -133,7 +143,7 @@ public class Loader
             }
         } else if (argList.contains("--jre51")) {
             System.out.println("Launched using JRE 51");
-        }
+        }*/
 
         ARGS = args;
         try {
